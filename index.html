@@ -354,6 +354,7 @@ body {
   <div class="popup-menu" id="popupMenu">
     <div class="menu-item ripple-wrap" onclick="menuSelect('视频链接')">视频链接</div>
     <div class="menu-item ripple-wrap" onclick="openAuthorPage()">关于作者</div>
+    <div class="menu-item ripple-wrap" onclick="switchLanguage()">Change To English</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -378,6 +379,12 @@ function openContributors(){
 // 打开B站视频
 function openVideo(){
   window.open("https://www.bilibili.com/video/BV1ctyVzqEHE", "_blank");
+}
+
+// 切换到英文版
+function switchLanguage(){
+  popupMenu.style.display = 'none';
+  window.open("index-en.html", "_self");
 }
 
 function createRipple(event) {
