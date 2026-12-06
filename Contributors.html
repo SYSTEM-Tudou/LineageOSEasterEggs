@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LineageOS 贡献者云图</title>
+<link rel="icon" type="image/x-icon" href="icon.ico">
+<style>
+:root {
+  --primary: #34666f;
+  --primary-variant: #264b52;
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --on-primary: #ffffff;
+  --on-background: #000000;
+  --on-surface: #000000;
+  --appbar-text: #000000;
+  --appbar-scrolled-bg: rgba(255,255,255,0.85);
+  --ripple-color: rgba(0,0,0,0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #68b6c3;
+    --primary-variant: #4f949f;
+    --background: #121212;
+    --surface: #1e1e1e;
+    --on-primary: #000000;
+    --on-background: #ffffff;
+    --on-surface: #ffffff;
+    --appbar-text: #ffffff;
+    --appbar-scrolled-bg: rgba(30,30,30,0.85);
+    --ripple-color: rgba(255,255,255,0.16);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--background);
+  color: var(--on-background);
+  transition: background 0.25s, color 0.25s;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-bar {
+  background-color: transparent;
+  color: var(--appbar-text);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease;
+  flex-shrink: 0;
+}
+.app-bar.scrolled {
+  background-color: var(--appbar-scrolled-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.app-bar h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--appbar-text);
+}
+
+.back-btn {
+  width: 40px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--appbar-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+.back-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.back-btn:hover {
+  background: var(--ripple-color);
+}
+
+.image-area {
+  flex: 1;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.img-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+}
+.img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  transition: transform 0.15s ease-out;
+  transform-origin: center center;
+  will-change: transform;
+}
+.img-box.zoomed img {
+  cursor: grab;
+}
+.img-box.dragging img {
+  cursor: grabbing;
+  transition: none;
+}
+.light-img, .dark-img {
+  display: none;
+}
+
+.control-bar {
+  flex-shrink: 0;
+  padding: 12px 16px 16px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  background: transparent;
+}
+.control-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  flex-shrink: 0;
+}
+.control-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.control-btn:hover {
+  background: rgba(52,102,111,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .control-btn:hover {
+    background: rgba(104,182,195,0.12);
+  }
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="app-bar" id="appBar">
+    <button class="back-btn" onclick="location.href='index.html'">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+      </svg>
+    </button>
+    <h1>LineageOS 贡献者云图</h1>
+  </div>
+
+  <div class="image-area">
+    <div class="img-box" id="imgBox">
+      <img class="light-img" id="lightImg" src="light.png" alt="LineageOS 贡献者云图（浅色）">
+      <img class="dark-img" id="darkImg" src="dark.png" alt="LineageOS 贡献者云图（深色）">
+    </div>
+  </div>
+
+  <div class="control-bar">
+    <button class="control-btn" onclick="zoomOut()" title="缩小">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 2a8 8 0 0 1 6.32 12.91l4.9 4.9-1.42 1.42-4.9-4.9A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/>
+        <path d="M7 9h6v2H7z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="control-btn" onclick="resetZoom()" title="原始大小">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+        <text x="12" y="13" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor">1:1</text>
+      </svg>
+    </button>
+    <button class="control-btn" onclick="zoomIn()" title="放大">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 2a8 8 0 0 1 6.32 12.91l4.9 4.9-1.42 1.42-4.9-4.9A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/>
+        <path d="M7 9h6v2H7z" fill="currentColor"/>
+        <path d="M9 7v6h2V7z" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+const lightImg = document.getElementById('lightImg');
+const darkImg = document.getElementById('darkImg');
+const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+function setImageByTheme(isDark) {
+  if (isDark) {
+    lightImg.style.display = 'none';
+    darkImg.style.display = 'block';
+  } else {
+    lightImg.style.display = 'block';
+    darkImg.style.display = 'none';
+  }
+}
+setImageByTheme(mediaQuery.matches);
+mediaQuery.addEventListener('change', e => setImageByTheme(e.matches));
+
+const imgBox = document.getElementById('imgBox');
+const activeImg = () => mediaQuery.matches ? darkImg : lightImg;
+
+let scale = 1;
+let translateX = 0;
+let translateY = 0;
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+let startTranslateX = 0;
+let startTranslateY = 0;
+let touchStartDistance = 0;
+let touchStartScale = 1;
+let touchStartTx = 0;
+let touchStartTy = 0;
+
+const STEP = 0.25;
+const MIN_SCALE = 1;
+const MAX_SCALE = 5;
+
+function applyTransform() {
+  const img = activeImg();
+  if (scale <= MIN_SCALE) {
+    scale = MIN_SCALE;
+    translateX = 0;
+    translateY = 0;
+    imgBox.classList.remove('zoomed');
+    img.style.transform = 'scale(1)';
+  } else {
+    imgBox.classList.add('zoomed');
+    img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+  }
+}
+
+function clampPan() {
+  const img = activeImg();
+  const boxRect = imgBox.getBoundingClientRect();
+  const imgRect = img.getBoundingClientRect();
+  
+  const imgW = imgRect.width;
+  const imgH = imgRect.height;
+  const boxW = boxRect.width;
+  const boxH = boxRect.height;
+
+  const maxX = Math.max(0, (imgW - boxW) / 2);
+  const minX = -maxX;
+  const maxY = Math.max(0, (imgH - boxH) / 2);
+  const minY = -maxY;
+
+  translateX = Math.max(minX, Math.min(maxX, translateX));
+  translateY = Math.max(minY, Math.min(maxY, translateY));
+}
+
+function zoomIn() {
+  scale = Math.min(scale + STEP, MAX_SCALE);
+  applyTransform();
+}
+function zoomOut() {
+  if (scale <= MIN_SCALE) return;
+  scale = scale - STEP;
+  applyTransform();
+}
+function resetZoom() {
+  scale = 1;
+  translateX = 0;
+  translateY = 0;
+  applyTransform();
+}
+
+imgBox.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const boxRect = imgBox.getBoundingClientRect();
+  const boxCX = boxRect.width / 2;
+  const boxCY = boxRect.height / 2;
+  const mouseX = e.clientX - boxRect.left;
+  const mouseY = e.clientY - boxRect.top;
+
+  const oldScale = scale;
+  if (e.deltaY < 0) {
+    scale = Math.min(scale + STEP, MAX_SCALE);
+  } else {
+    scale = Math.max(scale - STEP, MIN_SCALE);
+  }
+
+  if (scale > MIN_SCALE) {
+    const factor = scale / oldScale;
+    translateX = (mouseX - boxCX) * (1 - factor) + translateX * factor;
+    translateY = (mouseY - boxCY) * (1 - factor) + translateY * factor;
+    clampPan();
+  }
+
+  applyTransform();
+}, { passive: false });
+
+imgBox.addEventListener('mousedown', (e) => {
+  if (scale <= 1) return;
+  isDragging = true;
+  imgBox.classList.add('dragging');
+  startX = e.clientX;
+  startY = e.clientY;
+  startTranslateX = translateX;
+  startTranslateY = translateY;
+  e.preventDefault();
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  translateX = startTranslateX + (e.clientX - startX);
+  translateY = startTranslateY + (e.clientY - startY);
+  clampPan();
+  applyTransform();
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  imgBox.classList.remove('dragging');
+});
+
+imgBox.addEventListener('touchstart', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1) {
+    if (scale <= 1) return;
+    isDragging = true;
+    imgBox.classList.add('dragging');
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTranslateX = translateX;
+    startTranslateY = translateY;
+  } else if (e.touches.length === 2) {
+    isDragging = false;
+    imgBox.classList.remove('dragging');
+    const t1 = e.touches[0];
+    const t2 = e.touches[1];
+    const dx = t2.clientX - t1.clientX;
+    const dy = t2.clientY - t1.clientY;
+    touchStartDistance = Math.hypot(dx, dy);
+    touchStartScale = scale;
+    touchStartTx = translateX;
+    touchStartTy = translateY;
+  }
+}, { passive: false });
+
+imgBox.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1) {
+    if (!isDragging) return;
+    translateX = startTranslateX + (e.touches[0].clientX - startX);
+    translateY = startTranslateY + (e.touches[0].clientY - startY);
+    clampPan();
+    applyTransform();
+  } else if (e.touches.length === 2) {
+    const t1 = e.touches[0];
+    const t2 = e.touches[1];
+    const dx = t2.clientX - t1.clientX;
+    const dy = t2.clientY - t1.clientY;
+    const dist = Math.hypot(dx, dy);
+
+    const oldScale = scale;
+    let newScale = touchStartScale * (dist / touchStartDistance);
+    newScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+    scale = newScale;
+
+    if (scale > MIN_SCALE) {
+      const boxRect = imgBox.getBoundingClientRect();
+      const boxCX = boxRect.width / 2;
+      const boxCY = boxRect.height / 2;
+      const midX = (t1.clientX + t2.clientX) / 2 - boxRect.left;
+      const midY = (t1.clientY + t2.clientY) / 2 - boxRect.top;
+      const factor = scale / oldScale;
+      translateX = (midX - boxCX) * (1 - factor) + touchStartTx * factor;
+      translateY = (midY - boxCY) * (1 - factor) + touchStartTy * factor;
+      clampPan();
+    }
+
+    applyTransform();
+  }
+}, { passive: false });
+
+imgBox.addEventListener('touchend', () => {
+  isDragging = false;
+  imgBox.classList.remove('dragging');
+});
+
+function addRippleTo(selector) {
+  document.querySelectorAll(selector).forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.className = 'ripple';
+      ripple.style.background = getComputedStyle(document.documentElement).getPropertyValue('--ripple-color');
+      this.appendChild(ripple);
+      ripple.addEventListener('animationend', () => ripple.remove());
+    });
+  });
+}
+addRippleTo('.back-btn, .control-btn');
+
+const appBar = document.getElementById('appBar');
+const SCROLL_THRESHOLD = 4;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > SCROLL_THRESHOLD) {
+    appBar.classList.add('scrolled');
+  } else {
+    appBar.classList.remove('scrolled');
+  }
+});
+</script>
+</body>
+</html>

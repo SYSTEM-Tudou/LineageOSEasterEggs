@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LineageOS Easter Eggs</title>
+<link rel="icon" type="image/x-icon" href="icon.ico">
+<style>
+:root {
+  --primary: #34666f;
+  --primary-variant: #264b52;
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --error: #B00020;
+  --on-primary: #ffffff;
+  --on-background: #000000;
+  --on-surface: #000000;
+  --on-error: #FFFFFF;
+  --divider: #E0E0E0;
+  --text-secondary: #616161;
+  --toast-bg: #323232;
+  --appbar-text: #000000;
+  --appbar-scrolled-bg: rgba(255,255,255,0.85);
+  --menu-surface: #ffffff;
+  --menu-text: #000000;
+  --ripple-gradient: radial-gradient(circle, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary: #68b6c3;
+    --primary-variant: #4f949f;
+    --background: #121212;
+    --surface: #1e1e1e;
+    --error: #CF6679;
+    --on-primary: #000000;
+    --on-background: #ffffff;
+    --on-surface: #ffffff;
+    --on-error: #000000;
+    --divider: #424242;
+    --text-secondary: #b0b0b0;
+    --toast-bg: #444444;
+    --appbar-text: #ffffff;
+    --appbar-scrolled-bg: rgba(30,30,30,0.85);
+    --menu-surface: #222226;
+    --menu-text: #ffffff;
+    --ripple-gradient: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-color: var(--background);
+  color: var(--on-background);
+  transition: background 0.25s, color 0.25s;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-bar {
+  background-color: transparent;
+  color: var(--appbar-text);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+.app-bar.scrolled {
+  background-color: var(--appbar-scrolled-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.app-bar h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--appbar-text);
+}
+
+.ripple-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.menu-btn {
+  width: 40px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--appbar-text);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+.menu-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .menu-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.container {
+  padding: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.text-content {
+  margin-bottom: 24px;
+  line-height: 1.7;
+  color: var(--on-background);
+}
+.text-content h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 24px 0 12px;
+  color: var(--on-background);
+}
+.text-content h2:first-child {
+  margin-top: 0;
+}
+.text-content h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 20px 0 10px;
+  color: var(--on-background);
+}
+.text-content p {
+  margin-bottom: 12px;
+}
+.text-content ul {
+  padding-left: 28px;
+  margin-bottom: 16px;
+}
+.text-content li {
+  margin-bottom: 6px;
+}
+
+/* 图片 */
+.img-group {
+  display: block;
+  margin: 12px 0 20px;
+}
+.img-group img {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 14px;
+  letter-spacing: 1.25px;
+  cursor: pointer;
+  transition: background 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  --ripple-gradient: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+}
+.btn-primary:hover {
+  background-color: var(--primary-variant);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  --ripple-gradient: radial-gradient(circle, rgba(52,102,111,0.15) 0%, rgba(52,102,111,0) 70%);
+}
+.btn-outline:hover {
+  background-color: rgba(52,102,111,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .btn-outline {
+    --ripple-gradient: radial-gradient(circle, rgba(104,182,195,0.15) 0%, rgba(104,182,195,0) 70%);
+  }
+  .btn-outline:hover {
+    background-color: rgba(104,182,195,0.08);
+  }
+}
+
+.popup-menu {
+  position: fixed;
+  top: 8px;
+  right: 16px;
+  background: var(--menu-surface);
+  color: var(--menu-text);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  min-width: 220px;
+  display: none;
+  z-index: 20;
+  overflow: hidden;
+  will-change: display;
+  padding: 8px 0;
+  --ripple-gradient: radial-gradient(circle, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 70%);
+}
+@media (prefers-color-scheme: dark) {
+  .popup-menu {
+    --ripple-gradient: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+  }
+}
+.menu-item {
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+  overflow: hidden;
+  color: var(--menu-text);
+}
+.menu-item:hover {
+  background: rgba(0,0,0,0.06);
+}
+@media (prefers-color-scheme: dark) {
+  .menu-item:hover {
+    background: rgba(255,255,255,0.08);
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  background: var(--toast-bg);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 2px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 30;
+}
+.toast.show {
+  opacity: 1;
+}
+
+/* 响应式适配 */
+@media (max-width: 768px) {
+  .container {
+    max-width: 560px;
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .img-group img {
+    max-width: 100%;
+  }
+  .btn-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 360px) {
+  .container {
+    padding: 12px;
+  }
+  .btn {
+    padding: 8px 16px;
+    font-size:13px;
+  }
+}
+</style>
+</head>
+<body>
+  <div class="app-bar" id="appBar">
+    <h1>LineageOS Easter Eggs</h1>
+    <button class="menu-btn ripple-wrap" id="menuBtn">⋮</button>
+  </div>
+
+  <div class="container">
+    <div class="text-content">
+      <p>本项目参考 AndroidEasterEggs 的思路，把分散在各个 LineageOS 版本里的彩蛋统一打包成独立 APK。不用刷入对应版本 ROM，在任意兼容设备上，都可以直接唤起、体验这些曾经藏在系统深处的小惊喜。</p>
+
+      <h2>包含内容</h2>
+      <ul>
+        <li>收录范围：从早期版本一直到 LineageOS 16 的内置彩蛋动画与交互（CM时期彩蛋尚未更新，敬请期待）</li>
+        <li>对部分彩蛋进行问题修复，优化交互表现</li>
+        <li>原版交互逻辑尽量保留，最小改动，忠于原作</li>
+        <li>后续视情况继续补充内容</li>
+      </ul>
+
+      <h2>项目说明</h2>
+      <ul>
+        <li>最低系统要求：Android 5.0 (API 21)</li>
+        <li>目标：让爱好者随时浏览、体验 LineageOS 历史彩蛋，不受 ROM、设备版本限制</li>
+        <li>实现：提取原版彩蛋代码，适配独立运行，向下兼容至 Android 5，同时修复已知问题</li>
+        <li>免责：本项目为爱好者归档展示项目，非 LineageOS 官方出品；彩蛋版权归属对应原作者与 LineageOS 项目</li>
+      </ul>
+
+      <div class="img-group">
+        <img src="main.jpg" alt="LineageOS Easter Eggs 项目截图">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary ripple-wrap" onclick="openDownloadPage()">打开下载页面</button>
+      <button class="btn btn-outline ripple-wrap" onclick="openContributors()">LineageOS 贡献者云图</button>
+      <button class="btn btn-outline ripple-wrap" onclick="openVideo()">历代 CM/LineageOS 彩蛋</button>
+    </div>
+  </div>
+
+  <div class="popup-menu" id="popupMenu">
+    <div class="menu-item ripple-wrap" onclick="menuSelect('视频链接')">视频链接</div>
+    <div class="menu-item ripple-wrap" onclick="openAuthorPage()">关于作者</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// 打开B站作者空间（新标签页）
+function openAuthorPage(){
+  popupMenu.style.display = 'none';
+  window.open("https://space.bilibili.com/1575117242", "_blank");
+}
+
+// 打开Github下载页面
+function openDownloadPage(){
+  window.open("https://github.com/SYSTEM-Tudou/LineageOS-Easter-Egg/releases", "_blank");
+}
+
+// 打开贡献者云图页面
+function openContributors(){
+  window.open("Contributors.html", "_self");
+}
+
+// 打开B站视频
+function openVideo(){
+  window.open("https://www.bilibili.com/video/BV1ctyVzqEHE", "_blank");
+}
+
+function createRipple(event) {
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height);
+  const x = event.clientX - rect.left - size / 2;
+  const y = event.clientY - rect.top - size / 2;
+
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = x + 'px';
+  ripple.style.top = y + 'px';
+  ripple.className = 'ripple';
+  ripple.style.background = getComputedStyle(el).getPropertyValue('--ripple-gradient').trim();
+  el.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove());
+}
+
+document.querySelectorAll('.ripple-wrap').forEach(item => {
+  item.addEventListener('click', createRipple);
+});
+
+const appBar = document.getElementById('appBar');
+const SCROLL_THRESHOLD = 4;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > SCROLL_THRESHOLD) {
+    appBar.classList.add('scrolled');
+  } else {
+    appBar.classList.remove('scrolled');
+  }
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const popupMenu = document.getElementById('popupMenu');
+
+menuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  popupMenu.style.display = popupMenu.style.display === 'block' ? 'none' : 'block';
+});
+popupMenu.addEventListener('click', e => e.stopPropagation());
+popupMenu.addEventListener('touchstart', e => e.stopPropagation());
+
+document.addEventListener('click', () => {
+  popupMenu.style.display = 'none';
+});
+document.addEventListener('touchstart', () => {
+  popupMenu.style.display = 'none';
+});
+
+function menuSelect(name) {
+  showToast(`选中菜单：${name}`);
+  popupMenu.style.display = 'none';
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+</body>
+</html>
