@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LineageOS Easter Eggs</title>
+<link rel="icon" type="image/x-icon" href="icon.ico">
+<style>
+:root {
+  color-scheme: light;
+  --primary: #34666f;
+  --primary-variant: #264b52;
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --error: #B00020;
+  --on-primary: #ffffff;
+  --on-background: #000000;
+  --on-surface: #000000;
+  --on-error: #FFFFFF;
+  --divider: #E0E0E0;
+  --text-secondary: #616161;
+  --toast-bg: #323232;
+  --appbar-text: #000000;
+  --appbar-scrolled-bg: rgba(255,255,255,0.85);
+  --menu-surface: #ffffff;
+  --menu-text: #000000;
+  --ripple-gradient: radial-gradient(circle, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --primary: #68b6c3;
+    --primary-variant: #4f949f;
+    --background: #121212;
+    --surface: #1e1e1e;
+    --error: #CF6679;
+    --on-primary: #000000;
+    --on-background: #ffffff;
+    --on-surface: #ffffff;
+    --on-error: #000000;
+    --divider: #424242;
+    --text-secondary: #b0b0b0;
+    --toast-bg: #444444;
+    --appbar-text: #ffffff;
+    --appbar-scrolled-bg: rgba(30,30,30,0.85);
+    --menu-surface: #222226;
+    --menu-text: #ffffff;
+    --ripple-gradient: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  background-color: var(--background);
+  color: var(--on-background);
+  transition: background 0.25s, color 0.25s;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-bar {
+  background-color: transparent;
+  color: var(--appbar-text);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+.app-bar.scrolled {
+  background-color: var(--appbar-scrolled-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.app-bar h1 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--appbar-text);
+}
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ripple-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.lang-btn, .menu-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--appbar-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.2s;
+  flex-shrink: 0;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+.lang-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  display: block;
+}
+.menu-btn {
+  font-size: 24px;
+  line-height: 1;
+}
+.lang-btn:hover, .menu-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .lang-btn:hover, .menu-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.container {
+  padding: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.text-content {
+  margin-bottom: 24px;
+  line-height: 1.7;
+  color: var(--on-background);
+}
+.text-content h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 24px 0 12px;
+  color: var(--on-background);
+}
+.text-content h2:first-child {
+  margin-top: 0;
+}
+.text-content p {
+  margin-bottom: 12px;
+}
+.text-content ul {
+  padding-left: 28px;
+  margin-bottom: 16px;
+}
+.text-content li {
+  margin-bottom: 6px;
+}
+
+.img-wrap {
+  margin-top: 20px;
+}
+.img-wrap img {
+  max-width: 640px;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 14px;
+  letter-spacing: 1.25px;
+  cursor: pointer;
+  transition: background 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  --ripple-gradient: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+}
+.btn-primary:hover {
+  background-color: var(--primary-variant);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  --ripple-gradient: radial-gradient(circle, rgba(52,102,111,0.15) 0%, rgba(52,102,111,0) 70%);
+}
+.btn-outline:hover {
+  background-color: rgba(52,102,111,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  .btn-outline {
+    --ripple-gradient: radial-gradient(circle, rgba(104,182,195,0.15) 0%, rgba(104,182,195,0) 70%);
+  }
+  .btn-outline:hover {
+    background-color: rgba(104,182,195,0.08);
+  }
+}
+
+.popup-menu {
+  position: fixed;
+  top: 8px;
+  right: 16px;
+  background: var(--menu-surface);
+  color: var(--menu-text);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+  min-width: 220px;
+  display: none;
+  z-index: 20;
+  overflow: hidden;
+  will-change: display;
+  padding: 8px 0;
+  --ripple-gradient: radial-gradient(circle, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 70%);
+}
+@media (prefers-color-scheme: dark) {
+  .popup-menu {
+    --ripple-gradient: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 70%);
+  }
+}
+.menu-item {
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+  overflow: hidden;
+  color: var(--menu-text);
+}
+.menu-item:hover {
+  background: rgba(0,0,0,0.06);
+}
+@media (prefers-color-scheme: dark) {
+  .menu-item:hover {
+    background: rgba(255,255,255,0.08);
+  }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  background: var(--toast-bg);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 2px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 30;
+}
+.toast.show {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .container {
+    max-width: 560px;
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .btn-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 360px) {
+  .container {
+    padding: 12px;
+  }
+  .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}
+/* Explicitly preserve authored button colors in browser dark mode. */
+.btn-primary {
+  color: #ffffff;
+  color: var(--on-primary);
+  -webkit-text-fill-color: var(--on-primary);
+}
+.btn-outline {
+  border-color: var(--primary);
+  -webkit-text-fill-color: var(--primary);
+}
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  .btn-outline {
+    color: #68b6c3 !important;
+    -webkit-text-fill-color: #68b6c3 !important;
+    border-color: #68b6c3 !important;
+  }
+}
+</style>
+<link rel="stylesheet" href="/Static/css/Global.css"/><link rel="stylesheet" href="/Web/css/Global.css"/><link rel="stylesheet" href="/Web/css/XYChatGPT.css"/></head>
+<body>
+  <div class="app-bar" id="appBar">
+    <h1>LineageOS Easter Eggs</h1>
+    <div class="bar-left">
+      <button class="lang-btn ripple-wrap" id="langBtn" title="">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+      </button>
+      <button class="menu-btn ripple-wrap" id="menuBtn">⋮</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="text-content" data-lang="zh">
+      <h2>项目简介</h2>
+      <p>本项目参考 AndroidEasterEggs 的思路，把分散在各个 LineageOS 版本里的彩蛋统一打包成独立 APK。不用刷入对应版本 ROM，在任意兼容设备上，都可以直接唤起、体验这些曾经藏在系统深处的小惊喜。</p>
+
+      <h2>包含内容</h2>
+      <ul>
+        <li>收录范围：从早期版本一直到 LineageOS 16 的内置彩蛋动画与交互（CM时期彩蛋尚未更新，敬请期待）</li>
+        <li>对部分彩蛋进行问题修复，优化交互表现</li>
+        <li>原版交互逻辑尽量保留，最小改动，忠于原作</li>
+        <li>后续视情况继续补充内容</li>
+      </ul>
+
+      <h2>项目说明</h2>
+      <ul>
+        <li>最低系统要求：Android 5.0 (API 21)</li>
+        <li>目标：让爱好者随时浏览、体验 LineageOS 历史彩蛋，不受 ROM、设备版本限制</li>
+        <li>实现：提取原版彩蛋代码，适配独立运行，向下兼容至 Android 5，同时修复已知问题</li>
+        <li>免责：本项目为爱好者归档展示项目，非 LineageOS 官方出品；彩蛋版权归属对应原作者与 LineageOS 项目</li>
+      </ul>
+
+      <div class="img-wrap">
+        <img src="main.jpg" alt="LineageOS Easter Eggs">
+      </div>
+    </div>
+    <div class="text-content" data-lang="en" style="display:none;">
+      <h2>About This Project</h2>
+      <p>Inspired by AndroidEasterEggs, this project repackages Easter Eggs from various LineageOS versions into standalone APKs. You don't need to flash the corresponding ROM. On any compatible device, you can launch and experience these little surprises once hidden deep in the system.</p>
+
+      <h2>What's Included</h2>
+      <ul>
+        <li>Coverage: Built-in Easter Egg animations and interactions from early versions up to LineageOS 16 (CM-era Easter Eggs are not yet updated, stay tuned)</li>
+        <li>Bug fixes and interaction improvements for some Easter Eggs</li>
+        <li>Original interaction logic preserved as much as possible, minimal changes, true to the original</li>
+        <li>More content will be added progressively when available</li>
+      </ul>
+
+      <h2>Project Notes</h2>
+      <ul>
+        <li>Minimum system requirement: Android 5.0 (API 21)</li>
+        <li>Goal: Let fans browse and experience LineageOS historical Easter Eggs anytime, without being limited by ROM or device version</li>
+        <li>Implementation: Extracted original Easter Egg code, adapted for standalone operation, backward compatible down to Android 5, with known issues fixed</li>
+        <li>Disclaimer: This is a fan-made archive project, not an official LineageOS release. Easter Egg copyright belongs to the original authors and the LineageOS project.</li>
+      </ul>
+
+      <div class="img-wrap">
+        <img src="main.jpg" alt="LineageOS Easter Eggs">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary ripple-wrap" onclick="openDownloadPage()" data-lang-zh="Github 下载页面" data-lang-en="Github Releases">Github 下载页面</button>
+      <button class="btn btn-outline ripple-wrap" onclick="openDemo()" data-lang-zh="网页试玩版" data-lang-en="Web Demo">网页试玩版</button>
+      <button class="btn btn-outline ripple-wrap" onclick="openVideo()" data-lang-zh="历代 CM/LineageOS 彩蛋" data-lang-en="CM/LineageOS Egg History">历代 CM/LineageOS 彩蛋</button>
+    </div>
+  </div>
+
+  <div class="popup-menu" id="popupMenu">
+    <div class="menu-item ripple-wrap" onclick="openAuthorPage()" data-lang-zh="关于作者" data-lang-en="About Author">关于作者</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+let currentLang = "zh";
+const langBtn = document.getElementById("langBtn");
+
+function applyLang(lang){
+  currentLang = lang;
+  document.querySelectorAll("[data-lang]").forEach(el=>{
+    if(el.dataset.lang === lang) el.style.display = "block";
+    else if(el.dataset.lang) el.style.display = "none";
+  });
+  document.querySelectorAll("[data-lang-zh]").forEach(el=>{
+    el.innerText = lang === "zh" ? el.dataset.langZh : el.dataset.langEn;
+  });
+  langBtn.title = lang === "zh" ? "Change To English" : "Change To Chinese";
+
+  if(lang === "en"){
+    location.hash = "en";
+  }else{
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
+function openAuthorPage(){
+  popupMenu.style.display = 'none';
+  window.open("https://space.bilibili.com/1575117242", "_blank");
+}
+function openDownloadPage(){
+  window.open("https://github.com/SYSTEM-Tudou/LineageOSEasterEggs/releases", "_blank");
+}
+function openDemo(){
+  if(currentLang === "en"){
+    window.open("demo.html#en", "_blank");
+  }else{
+    window.open("demo.html", "_blank");
+  }
+}
+function openVideo(){
+  window.open("https://www.bilibili.com/video/BV1ctyVzqEHE", "_blank");
+}
+
+function createRipple(event) {
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  const size = Math.max(rect.width, rect.height);
+  const x = event.clientX - rect.left - size / 2;
+  const y = event.clientY - rect.top - size / 2;
+
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = x + 'px';
+  ripple.style.top = y + 'px';
+  ripple.className = 'ripple';
+  ripple.style.background = getComputedStyle(el).getPropertyValue('--ripple-gradient').trim();
+  el.appendChild(ripple);
+  ripple.addEventListener('animationend', () => ripple.remove());
+}
+
+document.querySelectorAll('.ripple-wrap').forEach(item => {
+  item.addEventListener('click', createRipple);
+});
+
+const appBar = document.getElementById('appBar');
+const SCROLL_THRESHOLD = 4;
+window.addEventListener('scroll', () => {
+  if (window.scrollY > SCROLL_THRESHOLD) {
+    appBar.classList.add('scrolled');
+  } else {
+    appBar.classList.remove('scrolled');
+  }
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const popupMenu = document.getElementById('popupMenu');
+
+menuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  popupMenu.style.display = popupMenu.style.display === 'block' ? 'none' : 'block';
+});
+popupMenu.addEventListener('click', e => e.stopPropagation());
+popupMenu.addEventListener('touchstart', e => e.stopPropagation());
+
+document.addEventListener('click', () => {
+  popupMenu.style.display = 'none';
+});
+document.addEventListener('touchstart', () => {
+  popupMenu.style.display = 'none';
+});
+
+langBtn.onclick = ()=>{
+  applyLang(currentLang === "zh" ? "en" : "zh");
+};
+
+if(location.hash === "#en"){
+  applyLang("en");
+}else{
+  applyLang("zh");
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"7939e04a4baf43c8b86a560f74aac60e","spa":2}' crossorigin="anonymous"></script>
+<script src="/Static/js/jquery.js"></script><script src="/Static/js/Global.js"></script><script src="/Web/js/Global.js"></script><script src="/Web/js/XYChatGPT.js"></script></body>
+</html>
